@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Champions | Izrha vs Dzikri</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --green:#8cff5b;
+  --dark:#07130e;
+  --panel:#10251b;
+  --white:#f5fff7;
+  --muted:#a8c2b1;
+  --gold:#ffd45c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:20px;
+  color:var(--white);font-family:Poppins,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#316d42 0%,transparent 48%),
+    linear-gradient(180deg,#091a12,#06100c 75%);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  opacity:.15;
+  background-image:linear-gradient(90deg,transparent 49.5%,#8cff5b 50%,transparent 50.5%),
+  linear-gradient(transparent 49.5%,#8cff5b 50%,transparent 50.5%);
+  background-size:100px 100px;
+}
+.stadium-light{
+ position:fixed;top:0;width:180px;height:180px;
+ background:#d5ff9a;filter:blur(100px);opacity:.16;
+ pointer-events:none
+}
+.light1{left:0}.light2{right:0}
+.container{
+ position:relative;z-index:1;width:100%;max-width:760px;
+ margin:auto;background:linear-gradient(145deg,#12291e,#091b12);
+ border:1px solid #42794b;border-radius:25px;
+ padding:25px;box-shadow:0 20px 70px #0009;
+ overflow:hidden;
+}
+.container:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ border-radius:25px;
+ box-shadow:inset 0 0 40px #8cff5b0c;
+}
+
+/* WELCOME SCREEN */
+.welcome-screen{
+  min-height: min(690px, 82vh);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; position:relative; isolation:isolate; padding:28px 12px;
+}
+.welcome-screen:before{
+  content:""; position:absolute; inset:8% 3%; z-index:-1; border-radius:28px;
+  background:radial-gradient(ellipse at center,#367a42 0%,#153522 42%,transparent 72%);
+  filter:blur(10px); opacity:.8;
+}
+.welcome-kicker{
+  color:var(--green);font-family:Orbitron,Arial,sans-serif;
+  font-size:11px;font-weight:800;letter-spacing:4px;margin-bottom:18px;
+}
+.welcome-ball{
+  font-size:clamp(76px,15vw,112px); line-height:1.2;
+  filter:drop-shadow(0 0 25px #8cff5b88);
+  animation:welcomeFloat 2.4s ease-in-out infinite;
+}
+@keyframes welcomeFloat{
+  0%,100%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-15px) rotate(8deg)}
+}
+.welcome-title{
+  font-family:Orbitron,Arial,sans-serif;
+  font-size:clamp(25px,6vw,43px);font-weight:900;line-height:1.35;
+  margin:20px 0 12px;color:#fff;text-shadow:0 0 22px #8cff5b55;
+}
+.welcome-title span{color:var(--green)}
+.welcome-desc{
+  color:var(--muted);font-size:14px;line-height:1.8;
+  max-width:470px;margin:0 auto 25px;
+}
+.welcome-names{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  flex-wrap:wrap;margin:4px 0 30px;
+}
+.welcome-name{
+  background:#173c27;border:1px solid #4c8954;border-radius:999px;
+  padding:9px 15px;color:#eaffdf;font-size:12px;font-weight:700;
+}
+.welcome-enter{max-width:360px}
+.welcome-foot{
+  margin-top:25px;color:#769582;font-size:10px;letter-spacing:2px;
+}
+
+.screen{display:none;animation:appear .45s ease}
+.screen.active{display:block}
+.welcome-screen.active{display:flex}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.orbitron{font-family:Orbitron,Arial,sans-serif}
+.brand{text-align:center;color:var(--green);font-size:12px;letter-spacing:4px;font-weight:800}
+.hero{text-align:center;padding:16px 0 20px}
+.ball{
+ font-size:78px;display:inline-block;
+ filter:drop-shadow(0 0 20px #8cff5b66);
+ animation:float 2s ease-in-out infinite
+}
+@keyframes float{50%{transform:translateY(-12px) rotate(12deg)}}
+h1{
+ font-family:Orbitron,Arial,sans-serif;
+ font-size:clamp(27px,6vw,43px);
+ line-height:1.2;margin:12px 0;color:white;
+ text-shadow:0 0 20px #8cff5b44
+}
+h1 span{color:var(--green)}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.7}
+.versus{
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;margin:24px 0
+}
+.player{
+ flex:1;max-width:230px;padding:20px 8px;
+ background:linear-gradient(145deg,#1c4930,#10291c);
+ border:1px solid #5d9c60;border-radius:17px;text-align:center;
+ box-shadow:0 8px 25px #0004
+}
+.player .avatar{font-size:39px}
+.player strong{display:block;font-size:14px;margin:8px 0;color:var(--green)}
+.player small{color:var(--muted);letter-spacing:2px}
+.vs{
+ font-family:Orbitron;font-weight:900;color:var(--gold);
+ font-size:21px;text-shadow:0 0 15px #ffc94b77
+}
+.rules{
+ background:#102c1d;border:1px solid #315d3d;
+ padding:17px;border-radius:15px;margin:20px 0;
+ color:#cce5d2;font-size:13px;line-height:2
+}
+.rules strong{color:var(--green)}
+.btn{
+ width:100%;border:0;border-radius:13px;padding:16px;
+ font-family:Orbitron,Arial,sans-serif;font-size:13px;
+ font-weight:800;letter-spacing:1px;cursor:pointer;
+ transition:.2s
+}
+.btn:active{transform:scale(.97)}
+.btn-main{
+ color:#0a1a0d;background:linear-gradient(100deg,#a6ff6b,#55df78);
+ box-shadow:0 6px 25px #72ff6c35
+}
+.btn-main:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn-secondary{background:#244330;color:white;margin-top:10px}
+.topline{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;font-size:11px;color:var(--muted);
+ letter-spacing:1px
+}
+.live{
+ color:#ff7d7d;display:flex;align-items:center;gap:6px;
+ font-weight:800
+}
+.live:before{
+ content:"";width:8px;height:8px;border-radius:50%;
+ background:#ff5151;box-shadow:0 0 10px red;
+ animation:pulse 1s infinite
+}
+@keyframes pulse{50%{opacity:.3}}
+.scoreboard{
+ display:grid;grid-template-columns:1fr auto 1fr;
+ gap:10px;align-items:center;margin:18px 0
+}
+.scorebox{
+ text-align:center;padding:15px 7px;border-radius:15px;
+ background:linear-gradient(145deg,#1a482c,#10291b);
+ border:1px solid #3f7546
+}
+.scorebox.active-player{
+ border:2px solid var(--green);
+ box-shadow:0 0 20px #8cff5b30
+}
+.scorebox .name{font-size:11px;color:#d1e8d5;font-weight:800}
+.scorebox .score{
+ font-family:Orbitron;font-size:32px;font-weight:900;
+ color:var(--green);margin-top:6px
+}
+.score-vs{font-family:Orbitron;color:var(--gold);font-weight:900}
+.round-label{
+ text-align:center;color:var(--green);font-family:Orbitron;
+ font-size:12px;font-weight:800;letter-spacing:1px;margin:18px 0 12px
+}
+.progress-info{
+ display:flex;justify-content:space-between;color:var(--muted);
+ font-size:11px;margin-bottom:8px
+}
+.progress{height:9px;border-radius:20px;background:#233d2d;overflow:hidden}
+.bar{
+ height:100%;width:0;background:linear-gradient(90deg,#49d879,#c5ff70);
+ border-radius:20px;transition:.3s
+}
+.turn{
+ text-align:center;margin:18px 0 12px;padding:13px;
+ border:1px solid #4e8952;border-radius:12px;
+ background:#183b25;color:#b5ffad;font-weight:800;font-size:13px
+}
+.timer-row{
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;margin:15px 0
+}
+.timer-circle{
+ width:58px;height:58px;border-radius:50%;
+ display:grid;place-items:center;
+ border:3px solid var(--green);
+ background:#102a1b;box-shadow:0 0 17px #8cff5b30;
+ font-family:Orbitron;font-size:20px;font-weight:900;color:var(--green)
+}
+.timer-circle.warning{border-color:#ff6a62;color:#ff6a62;box-shadow:0 0 15px #ff6a6255}
+.timer-text{font-size:11px;color:var(--muted);letter-spacing:1px}
+.question-card{
+ background:linear-gradient(145deg,#183c28,#10251a);
+ border:1px solid #3c6c43;border-radius:18px;
+ padding:22px 17px;margin:15px 0
+}
+.question-icon{text-align:center;font-size:36px;margin-bottom:10px}
+.question{
+ text-align:center;font-size:19px;font-weight:700;
+ line-height:1.6
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.answer{
+ border:1px solid #416a49;background:#173423;color:white;
+ border-radius:13px;padding:16px 12px;text-align:left;
+ font-family:Poppins;font-size:13px;font-weight:600;
+ cursor:pointer;min-height:58px;transition:.2s
+}
+.answer:hover:not(:disabled){
+ border-color:var(--green);background:#255337;transform:translateY(-2px)
+}
+.answer.correct{background:#176a38;border:2px solid #8cff5b}
+.answer.wrong{background:#6c2929;border:2px solid #ff7e7e}
+.answer:disabled{cursor:default}
+.answer .letter{
+ display:inline-grid;place-items:center;width:25px;height:25px;
+ background:#31583a;border-radius:7px;margin-right:7px;
+ color:#baff8c;font-weight:900
+}
+.feedback{
+ display:none;margin-top:15px;padding:15px;border-radius:13px;
+ background:#183c28;border:1px solid #4b8552;
+ font-size:13px;line-height:1.6;text-align:center
+}
+.feedback.show{display:block;animation:appear .3s}
+.feedback.good{border-color:#8cff5b}
+.feedback.bad{border-color:#ff7e7e}
+.streak{text-align:center;color:var(--gold);font-size:12px;margin-top:12px;font-weight:800}
+.result{text-align:center;padding:15px 0}
+.result-trophy{font-size:90px;animation:float 2s infinite}
+.result h2{font-family:Orbitron;color:var(--green);font-size:26px}
+.result-scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.final-box{
+ background:#173c27;border:1px solid #4c8051;
+ padding:18px 8px;border-radius:16px
+}
+.final-box .big{font-family:Orbitron;color:var(--green);font-size:32px;margin:9px}
+.winner{
+ padding:18px;border-radius:15px;background:#3c371b;
+ border:1px solid #b79c42;color:var(--gold);
+ font-family:Orbitron;font-weight:900;line-height:1.7
+}
+.note{text-align:center;font-size:10px;color:#769582;margin-top:20px;letter-spacing:2px}
+#confetti{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:20
+}
+@media(max-width:480px){
+ body{padding:10px}
+ .container{padding:17px;border-radius:20px}
+ .player{padding:15px 5px}
+ .player strong{font-size:12px}
+ .scorebox .score{font-size:25px}
+ .question{font-size:17px}
+ .answer{font-size:12px;padding:13px 9px;min-height:55px}
+}
+</style>
+</head>
+<body>
+<div class="stadium-light light1"></div>
+<div class="stadium-light light2"></div>
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<!-- WELCOME -->
+<section id="welcome" class="screen active welcome-screen">
+  <div class="welcome-kicker">SPECIAL FOOTBALL WEBSITE</div>
+  <div class="welcome-ball">⚽</div>
+  <div class="welcome-title">SELAMAT DATANG<br><span>DI WEB ABANG AM</span></div>
+  <p class="welcome-desc">
+    Halo, Izrha dan Dzikri!<br>
+    Selamat datang di arena permainan sepak bola.
+    Siapkan semangat kalian dan buktikan siapa yang paling jago!
+  </p>
+  <div class="welcome-names">
+    <span class="welcome-name">🦁 IZRHA ABQARI</span>
+    <span class="welcome-name">⚡ DZIKRI MAULIDDAN</span>
+  </div>
+  <button class="btn btn-main welcome-enter" onclick="enterWebsite()">
+    MASUK KE ARENA ⚽
+  </button>
+  <div class="welcome-foot">CREATED WITH ⚽ BY ABANG AM</div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="screen">
+ <div class="topline">
+  <span>⚽ FOOTBALL ARENA</span>
+  <span class="live">MATCH DAY</span>
+ </div>
+ <div class="hero">
+  <div class="ball">⚽</div>
+  <div class="brand orbitron">THE ULTIMATE FOOTBALL QUIZ</div>
+  <h1>FOOTBALL<br><span>CHAMPIONS</span></h1>
+  <p class="subtitle">Dua pemain. Satu pertandingan.<br>Siapa yang menjadi juara?</p>
+ </div>
+
+ <div class="versus">
+  <div class="player">
+   <div class="avatar">🦁</div>
+   <strong>IZRHA ABQARI</strong>
+   <small>PLAYER 01</small>
+  </div>
+  <div class="vs">VS</div>
+  <div class="player">
+   <div class="avatar">⚡</div>
+   <strong>DZIKRI MAULIDDAN</strong>
+   <small>PLAYER 02</small>
+  </div>
+ </div>
+
+ <div class="rules">
+  <strong>🏆 MATCH RULES</strong><br>
+  ⚽ 40 pertanyaan sepak bola<br>
+  ⏱️ 15 detik untuk setiap soal<br>
+  🎯 Jawaban benar = 10 poin<br>
+  🔥 Bonus streak = 5 poin<br>
+  🤝 Bergantian menjawab pertanyaan
+ </div>
+ <button class="btn btn-main" onclick="startGame()">▶ KICK OFF!</button>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen">
+ <div class="topline">
+  <span class="orbitron">⚽ CHAMPIONS LEAGUE</span>
+  <span class="live">LIVE MATCH</span>
+ </div>
+
+ <div class="scoreboard">
+  <div class="scorebox" id="box1">
+   <div class="name">🦁 IZRHA</div>
+   <div class="score" id="score1">0</div>
+  </div>
+  <div class="score-vs">VS</div>
+  <div class="scorebox" id="box2">
+   <div class="name">⚡ DZIKRI</div>
+   <div class="score" id="score2">0</div>
+  </div>
+ </div>
+
+ <div class="progress-info">
+  <span id="roundProgress">BABAK 1</span>
+  <span id="questionNumber">SOAL 1 / 40</span>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+
+ <div class="turn" id="turn">GILIRAN IZRHA ABQARI</div>
+
+ <div class="timer-row">
+  <div class="timer-circle" id="timer">15</div>
+  <div class="timer-text">WAKTU<br>MENJAWAB</div>
+ </div>
+
+ <div class="question-card">
+  <div class="question-icon" id="questionIcon">⚽</div>
+  <div class="question" id="question"></div>
+ </div>
+
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback"></div>
+ <div class="streak" id="streak"></div>
+
+ <button class="btn btn-main" id="next" onclick="nextQuestion()" style="display:none;margin-top:17px">
+  NEXT QUESTION ➜
+ </button>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen result">
+ <div class="brand">FULL TIME • MATCH FINISHED</div>
+ <div class="result-trophy" id="trophy">🏆</div>
+ <h2 id="resultTitle">CHAMPION!</h2>
+ <div class="winner" id="winner"></div>
+ <p class="subtitle" id="message"></p>
+
+ <div class="result-scores">
+  <div class="final-box">
+   <div>🦁</div>
+   <b>IZRHA</b>
+   <div class="big" id="final1">0</div>
+   <small>POINTS</small>
+  </div>
+  <div class="final-box">
+   <div>⚡</div>
+   <b>DZIKRI</b>
+   <div class="big" id="final2">0</div>
+   <small>POINTS</small>
+  </div>
+ </div>
+
+ <button class="btn btn-main" onclick="startGame()">🔄 REMATCH</button>
+ <button class="btn btn-secondary" onclick="showHome()">KEMBALI KE MENU</button>
+</section>
+
+<div class="note">FOOTBALL CHAMPIONS • PLAY FAIR • HAVE FUN</div>
+</div>
+
+<script>
+const questions = [
+{q:"Cristiano Ronaldo berasal dari negara mana?",a:["Brasil","Portugal","Argentina","Spanyol"],c:1,info:"Ronaldo berasal dari Portugal."},
+{q:"Lionel Messi berasal dari negara mana?",a:["Argentina","Italia","Brasil","Jerman"],c:0,info:"Messi berasal dari Argentina."},
+{q:"Neymar Jr. berasal dari negara mana?",a:["Prancis","Portugal","Brasil","Inggris"],c:2,info:"Neymar berasal dari Brasil."},
+{q:"Lamine Yamal bermain untuk tim nasional negara mana?",a:["Brasil","Spanyol","Argentina","Italia"],c:1,info:"Lamine Yamal membela Spanyol."},
+{q:"Vinícius Júnior berasal dari negara mana?",a:["Brasil","Jerman","Belanda","Portugal"],c:0,info:"Vinícius Júnior berasal dari Brasil."},
+{q:"Kylian Mbappé berasal dari negara mana?",a:["Inggris","Prancis","Norwegia","Belgia"],c:1,info:"Mbappé berasal dari Prancis."},
+{q:"Erling Haaland berasal dari negara mana?",a:["Norwegia","Swedia","Italia","Spanyol"],c:0,info:"Haaland berasal dari Norwegia."},
+{q:"Mohamed Salah berasal dari negara mana?",a:["Mesir","Maroko","Brasil","Jepang"],c:0,info:"Mohamed Salah berasal dari Mesir."},
+{q:"Julukan terkenal Cristiano Ronaldo adalah...",a:["CR7","La Pulga","El Matador","The King"],c:0,info:"Ronaldo dikenal dengan julukan CR7."},
+{q:"Siapa pemain yang dijuluki La Pulga?",a:["Neymar","Messi","Haaland","Benzema"],c:1,info:"La Pulga adalah julukan Lionel Messi."},
+
+{q:"Apa warna utama seragam kandang Real Madrid?",a:["Merah","Putih","Hijau","Kuning"],c:1,info:"Real Madrid terkenal dengan seragam putih."},
+{q:"Lionel Messi pernah menjadi bintang di klub...",a:["Barcelona","Liverpool","Arsenal","Juventus"],c:0,info:"Messi menghabiskan banyak tahun di Barcelona."},
+{q:"Lamine Yamal bermain untuk klub...",a:["Manchester City","Barcelona","Bayern München","Chelsea"],c:1,info:"Lamine Yamal bermain untuk Barcelona."},
+{q:"Vinícius Júnior bermain untuk klub...",a:["Real Madrid","Liverpool","PSG","Arsenal"],c:0,info:"Vinícius bermain untuk Real Madrid."},
+{q:"Erling Haaland dikenal sebagai pemain yang berposisi...",a:["Kiper","Penyerang","Bek","Wasit"],c:1,info:"Haaland adalah seorang penyerang."},
+{q:"Apa tugas utama seorang penjaga gawang?",a:["Mencetak gol saja","Menjaga gawang","Menjadi wasit","Mengambil semua tendangan"],c:1,info:"Penjaga gawang bertugas melindungi gawang."},
+{q:"Klub Liverpool berasal dari negara...",a:["Italia","Inggris","Brasil","Jepang"],c:1,info:"Liverpool adalah klub dari Inggris."},
+{q:"Paris Saint-Germain biasa disingkat...",a:["PSG","PSS","PFC","PMA"],c:0,info:"Paris Saint-Germain dikenal sebagai PSG."},
+{q:"Pemain asal Korea Selatan yang pernah menjadi bintang Tottenham adalah...",a:["Son Heung-min","Salah","Neymar","Bellingham"],c:0,info:"Son Heung-min berasal dari Korea Selatan."},
+{q:"Gelandang terkenal asal Belgia adalah...",a:["Kevin De Bruyne","Pelé","Buffon","Ronaldo Nazário"],c:0,info:"Kevin De Bruyne terkenal sebagai gelandang."},
+
+{q:"Siapa pemain yang dikenal dengan julukan CR7?",a:["Cristiano Ronaldo","Lionel Messi","Neymar","Pelé"],c:0,info:"CR7 adalah julukan Cristiano Ronaldo."},
+{q:"Siapa pemain Brasil yang terkenal dengan skill dan trik sepak bola?",a:["Ronaldinho","Harry Kane","Modrić","Sergio Ramos"],c:0,info:"Ronaldinho terkenal dengan teknik dan kreativitasnya."},
+{q:"Legenda Argentina yang terkenal dengan gol Tangan Tuhan adalah...",a:["Maradona","Pelé","Zidane","Beckham"],c:0,info:"Diego Maradona adalah legenda Argentina."},
+{q:"Siapa legenda Brasil yang dijuluki O Rei?",a:["Pelé","Neymar","Kaká","Rivaldo"],c:0,info:"Pelé dikenal dengan julukan O Rei, artinya Sang Raja."},
+{q:"Luka Modrić berasal dari negara...",a:["Kroasia","Portugal","Prancis","Inggris"],c:0,info:"Modrić berasal dari Kroasia."},
+{q:"Jude Bellingham berasal dari negara...",a:["Inggris","Brasil","Argentina","Jepang"],c:0,info:"Bellingham berasal dari Inggris."},
+{q:"Pemain yang dijuluki Egyptian King adalah...",a:["Mohamed Salah","Haaland","Mbappé","Son"],c:0,info:"Mohamed Salah dikenal sebagai Egyptian King."},
+{q:"David Beckham terkenal dengan kemampuan...",a:["Tendangan bebas","Menangkap bola","Menjadi wasit","Lemparan penjaga gawang"],c:0,info:"Beckham terkenal dengan tendangan bebas dan umpan silang."},
+{q:"Ronaldo Nazário berasal dari negara...",a:["Brasil","Portugal","Spanyol","Belanda"],c:0,info:"Ronaldo Nazário adalah legenda Brasil."},
+{q:"Siapa penjaga gawang legendaris Italia?",a:["Gianluigi Buffon","Neymar","Zidane","Benzema"],c:0,info:"Buffon adalah salah satu kiper legendaris Italia."},
+
+{q:"Siapa pemain muda Spanyol yang terkenal bermain di sayap kanan?",a:["Lamine Yamal","Buffon","Pelé","Beckham"],c:0,info:"Lamine Yamal dikenal sebagai pemain sayap."},
+{q:"Endrick berasal dari negara...",a:["Brasil","Prancis","Jerman","Inggris"],c:0,info:"Endrick adalah pemain muda asal Brasil."},
+{q:"Arda Güler berasal dari negara...",a:["Turki","Italia","Portugal","Mesir"],c:0,info:"Arda Güler berasal dari Turki."},
+{q:"Pedri bermain untuk klub...",a:["Barcelona","Manchester United","Liverpool","Chelsea"],c:0,info:"Pedri bermain untuk Barcelona."},
+{q:"Kylian Mbappé pernah menjadi bintang di klub...",a:["PSG","Liverpool","Arsenal","Juventus"],c:0,info:"Mbappé pernah menjadi bintang Paris Saint-Germain."},
+{q:"Harry Kane berasal dari negara...",a:["Inggris","Brasil","Argentina","Belgia"],c:0,info:"Harry Kane berasal dari Inggris."},
+{q:"Robert Lewandowski berasal dari negara...",a:["Polandia","Jerman","Prancis","Spanyol"],c:0,info:"Lewandowski berasal dari Polandia."},
+{q:"Pemain yang pernah membela Manchester United dan Real Madrid adalah...",a:["David Beckham","Neymar","Pelé","Haaland"],c:0,info:"David Beckham pernah bermain untuk kedua klub tersebut."},
+{q:"Siapa pemain yang membawa Argentina juara Piala Dunia 2022 sebagai kapten?",a:["Lionel Messi","Cristiano Ronaldo","Neymar","Zidane"],c:0,info:"Lionel Messi menjadi kapten Argentina saat juara Piala Dunia 2022."},
+{q:"Apa nama penghargaan individu terkenal untuk pemain terbaik dunia?",a:["Ballon d'Or","Piala Dunia","Piala FA","Liga Inggris"],c:0,info:"Ballon d'Or merupakan penghargaan individu terkenal dalam sepak bola."}
+];
+
+const names=["IZRHA ABQARI","DZIKRI MAULIDDAN"];
+let current=0,scores=[0,0],streak=[0,0];
+let locked=false,timerInterval=null,timeLeft=15;
+let gameQuestions=[];
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+
+function enterWebsite(){
+  showScreen("home");
+}
+
+function startGame(){
+ clearInterval(timerInterval);
+ current=0;scores=[0,0];streak=[0,0];
+ gameQuestions=shuffle(questions);
+ showScreen("quiz");
+ showQuestion();
+}
+function showQuestion(){
+ clearInterval(timerInterval);
+ locked=false;
+ timeLeft=15;
+ const item=gameQuestions[current];
+ const player=current%2;
+ const round=Math.floor(current/10);
+ const roundNames=["PEMANASAN","KLUB & POSISI","PEMAIN BINTANG","GENERASI MUDA"];
+ document.getElementById("score1").textContent=scores[0];
+ document.getElementById("score2").textContent=scores[1];
+ document.getElementById("box1").classList.toggle("active-player",player===0);
+ document.getElementById("box2").classList.toggle("active-player",player===1);
+ document.getElementById("questionNumber").textContent=`SOAL ${current+1} / 40`;
+ document.getElementById("roundProgress").textContent=`BABAK ${round+1} • ${roundNames[round]}`;
+ document.getElementById("bar").style.width=(current/40*100)+"%";
+ document.getElementById("turn").textContent="🎮 GILIRAN "+names[player];
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("questionIcon").textContent=["⚽","🏟️","⭐","🔥"][round];
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("next").style.display="none";
+ document.getElementById("streak").textContent="";
+
+ const answers=document.getElementById("answers");
+ answers.innerHTML="";
+ const choices=shuffle(item.a.map((text,index)=>({text,correct:index===item.c})));
+ choices.forEach((choice,index)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  const letter=document.createElement("span");
+  letter.className="letter";
+  letter.textContent=String.fromCharCode(65+index);
+  btn.append(letter,document.createTextNode(choice.text));
+  btn.onclick=()=>chooseAnswer(btn,choice.correct,item);
+  answers.appendChild(btn);
+ });
+ updateTimer();
+ timerInterval=setInterval(()=>{
+  timeLeft--;
+  updateTimer();
+  if(timeLeft<=0){
+   clearInterval(timerInterval);
+   timeUp(item);
+  }
+ },1000);
+}
+function updateTimer(){
+ const el=document.getElementById("timer");
+ el.textContent=timeLeft;
+ el.classList.toggle("warning",timeLeft<=5);
+}
+function chooseAnswer(button,isCorrect,item){
+ if(locked)return;
+ locked=true;
+ clearInterval(timerInterval);
+ const player=current%2;
+ document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+ const feedback=document.getElementById("feedback");
+ feedback.className="feedback show";
+ if(isCorrect){
+  streak[player]++;
+  let bonus=streak[player]>=3?5:0;
+  scores[player]+=10+bonus;
+  button.classList.add("correct");
+  feedback.classList.add("good");
+  feedback.innerHTML=`🎉 <b>JAWABAN BENAR! +${10+bonus} POIN</b><br>${item.info}`+
+   (bonus?`<br>🔥 STREAK 3! Bonus +5 poin!`:"");
+  document.getElementById("streak").textContent=
+   streak[player]>=2?`🔥 ${streak[player]} JAWABAN BENAR BERTURUT-TURUT`:"";
+  sound(true);
+  confetti();
+ }else{
+  streak[player]=0;
+  button.classList.add("wrong");
+  feedback.classList.add("bad");
+  feedback.innerHTML=`❌ <b>JAWABAN BELUM TEPAT</b><br>${item.info}`;
+  sound(false);
+ }
+ updateScores();
+ showNextButton();
+}
+function timeUp(item){
+ if(locked)return;
+ locked=true;
+ const player=current%2;
+ streak[player]=0;
+ document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+ const feedback=document.getElementById("feedback");
+ feedback.className="feedback show bad";
+ feedback.innerHTML="⏰ <b>WAKTU HABIS!</b><br>"+item.info;
+ sound(false);
+ updateScores();
+ showNextButton();
+}
+function updateScores(){
+ document.getElementById("score1").textContent=scores[0];
+ document.getElementById("score2").textContent=scores[1];
+}
+function showNextButton(){
+ const next=document.getElementById("next");
+ next.style.display="block";
+ next.textContent=current===39?"LIHAT HASIL 🏆":"PERTANYAAN BERIKUTNYA ➜";
+}
+function nextQuestion(){
+ current++;
+ if(current>=40){showResult();return}
+ showQuestion();
+}
+function showResult(){
+ clearInterval(timerInterval);
+ showScreen("result");
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("final1").textContent=scores[0];
+ document.getElementById("final2").textContent=scores[1];
+ if(scores[0]>scores[1]){
+  document.getElementById("trophy").textContent="🏆";
+  document.getElementById("resultTitle").textContent="CHAMPION!";
+  document.getElementById("winner").textContent="🥇 IZRHA ABQARI MENANG!";
+  document.getElementById("message").textContent="Pertandingan hebat! Izrha menjadi juara Football Champions!";
+  confetti(100);
+ }else if(scores[1]>scores[0]){
+  document.getElementById("trophy").textContent="🏆";
+  document.getElementById("resultTitle").textContent="CHAMPION!";
+  document.getElementById("winner").textContent="🥇 DZIKRI MAULIDDAN MENANG!";
+  document.getElementById("message").textContent="Luar biasa! Dzikri menjadi juara Football Champions!";
+  confetti(100);
+ }else{
+  document.getElementById("trophy").textContent="🤝";
+  document.getElementById("resultTitle").textContent="DRAW MATCH!";
+  document.getElementById("winner").textContent="KEDUANYA SAMA HEBAT!";
+  document.getElementById("message").textContent="Skor imbang! Kalian berdua adalah juara!";
+  confetti(70);
+ }
+ sound(true);
+}
+function showHome(){
+ clearInterval(timerInterval);
+ showScreen("home");
+}
+function sound(success){
+ try{
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.type="sine";
+  osc.frequency.value=success?750:200;
+  gain.gain.value=.07;
+  osc.start();osc.stop(ctx.currentTime+.18);
+ }catch(e){}
+}
+function confetti(amount=35){
+ const canvas=document.getElementById("confetti");
+ const ctx=canvas.getContext("2d");
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ const pieces=Array.from({length:amount},()=>({
+  x:Math.random()*canvas.width,y:-20-Math.random()*canvas.height*.5,
+  s:4+Math.random()*6,v:2+Math.random()*4,
+  r:Math.random()*6,vr:(Math.random()-.5)*.2,
+  color:["#8cff5b","#ffd45c","#ffffff","#4be8b0"][Math.floor(Math.random()*4)]
+ }));
+ let frame=0;
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{
+   p.y+=p.v;p.x+=Math.sin(p.y/20)*1.5;p.r+=p.vr;
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+   ctx.fillStyle=p.color;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);
+   ctx.restore();
+  });
+  frame++;
+  if(frame<100)requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ draw();
+}
+</script>
+</body>
+</html>
