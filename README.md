@@ -1,1 +1,1 @@
-# izrha-dzikri_football-champions
+# izrha-dzikri-football-champions
